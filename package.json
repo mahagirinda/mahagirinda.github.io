@@ -3,11 +3,16 @@
   "version": "1.0.0",
   "description": "Personal Portfolio Website",
   "scripts": {
-    "build:css": "npx tailwindcss -i ./src/input.css -o ./dist/output.css --minify",
-    "watch:css": "npx tailwindcss -i ./src/input.css -o ./dist/output.css --watch",
-    "build": "npm run build:css"
+    "build:css": "tailwindcss -i ./src/input.css -o ./dist/output.css --minify",
+    "watch:css": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch",
+    "build:scroll": "node scripts/build-scroll.mjs",
+    "build": "npm run build:css && npm run build:scroll"
   },
   "devDependencies": {
+    "@tailwindcss/cli": "^4.3.3",
     "tailwindcss": "^4.3.3"
+  },
+  "dependencies": {
+    "lenis": "1.3.32"
   }
 }
