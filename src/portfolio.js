@@ -101,6 +101,10 @@
     const features = all('.feature');
     let current = 0;
     const pad = number => String(number).padStart(2, '0');
+    const workCount = find('#workCount');
+    const formatWorkCount = () => pad(current + 1) + ' / ' + pad(features.length);
+    workCount.textContent = formatWorkCount();
+
     function enter(element, axis, distance) {
         if (reducedMotion.matches || !element.animate) return;
         element.getAnimations().forEach(animation => animation.cancel());
@@ -142,9 +146,8 @@
         const feature = features[current];
         if (feature.querySelector('.choices') && !feature.querySelector('img')) changeView(feature, 0);
         feature.hidden = false;
-        const count = pad(current + 1) + ' / ' + pad(features.length);
-        find('#workCount').textContent = count;
-        find('#workStatus').textContent = count + ' ' + feature.querySelector('h3').textContent;
+        workCount.textContent = formatWorkCount();
+        find('#workStatus').textContent = workCount.textContent + ' ' + feature.querySelector('h3').textContent;
         enter(feature.querySelector('.feature-copy'), 'Y', 12);
         enter(feature.querySelector('.feature-art'), 'X', 18 * step);
     }));
