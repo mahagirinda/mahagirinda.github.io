@@ -72,6 +72,29 @@
   .light-mode .text-slate-300 {
     color: #334155 !important;
   }
+
+  /* Project tags, status badges and links */
+  .light-mode #works .bg-slate-800 {
+    background-color: #e2e8f0;
+  }
+
+  .light-mode #works .text-emerald-400 {
+    color: #065f46;
+  }
+
+  .light-mode #works .text-indigo-400,
+  .light-mode #works .group:hover .group-hover\:text-indigo-400 {
+    color: #4338ca;
+  }
+
+  .light-mode #works .text-blue-400,
+  .light-mode #works .group:hover .group-hover\:text-blue-400 {
+    color: #1d4ed8;
+  }
+
+  .light-mode #works a:hover {
+    text-decoration: underline;
+  }
   
   .light-mode .text-white {
     color: #0f172a !important;
